@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torneo Natalizio Harry Potter - Invito Speciale</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --parchment: #f4e4bc;
+            --ink: #2c1e16;
+            --crimson: #7f1d1d;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: radial-gradient(circle at top, #1e293b, #090d16);
+            color: var(--gold-light);
+            font-family: 'Lora', serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            user-select: none;
+            z-index: 1;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+        @keyframes fall { to { transform: translateY(105vh); } }
+        .container {
+            max-width: 600px;
+            width: 100%;
+            z-index: 2;
+            text-align: center;
+            margin-top: 20px;
+        }
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 2rem;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.4);
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #e2e8f0;
+        }
+        .organizers-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+        .organizers-box h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 1rem;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+        .tap-channels-hint {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        .channel-badge {
+            display: inline-block;
+            background: rgba(127, 29, 29, 0.7);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 20px;
+            margin: 5px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .channel-badge:hover {
+            background: var(--gold);
+            color: #1a120b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5);
+        }
+        .collab-invite {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(127, 29, 29, 0.25));
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        .collab-invite h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+        .choice-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 18px;
+        }
+        .btn-choice {
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-yes {
+            background: var(--gold);
+            color: #1a120b;
+            border: 2px solid #fff3c4;
+        }
+        .btn-yes:hover { background: #e5c158; transform: translateY(-2px); }
+        .btn-no {
+            background: transparent;
+            color: var(--gold-light);
+            border: 1px solid var(--gold);
+        }
+        .btn-no:hover { background: rgba(255,255,255,0.1); }
+        .envelope {
+            display: none;
+            background: var(--parchment);
+            color: var(--ink);
+            border-radius: 8px;
+            padding: 25px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            border: 2px solid #c2a36b;
+            margin: 20px auto;
+            max-width: 480px;
+            animation: fadeIn 0.5s ease;
+        }
+        .envelope.visible { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .wax-seal {
+            width: 50px;
+            height: 50px;
+            background: var(--crimson);
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            font-size: 1.3rem;
+            border: 2px dashed #991b1b;
+        }
+        .copy-box {
+            background: #e6d09c;
+            border: 1px solid #b5945b;
+            padding: 12px;
+            border-radius: 6px;
+            font-style: italic;
+            margin: 15px 0;
+            font-size: 0.95rem;
+            user-select: all;
+        }
+        .btn-magic {
+            background: var(--crimson);
+            color: var(--gold-light);
+            border: 2px solid var(--gold);
+            padding: 12px 24px;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn-magic:hover { background: #991b1b; }
+        .status-msg {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #166534;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⚡ Torneo Natalizio di Hogwarts 🎄</h1>
+    <p class="subtitle">Invito Speciale per Grandi Canali Harry Potter</p>
+
+    <div class="organizers-box">
+        <h3>✨ Team Creatori Attuale ✨</h3>
+        <p class="tap-channels-hint">(Tocca un canale per visitarlo e seguirlo!)</p>
+
+        <!-- CANALE 1: Sostituisci LINK_GAZZETTA con il link del tuo canale WhatsApp -->
+        <a href="https://whatsapp.com/channel/0029Vb7WKsK4IBhJIGbzMj0S" target="_blank" class="channel-badge">🆕 La Gazzetta del Profeta ✒️ ↗</a>
+
+        <!-- CANALE 2: Sostituisci LINK_SAI_TUTTO con il link dell'altro canale WhatsApp -->
+        <a href="https://whatsapp.com/channel/0029Vb6kNia8F2pCL6I4P53O target="_blank" class="channel-badge">Sai tutto su Harry Potter? ❤️💛💙💚 ↗</a>
+
+        <!-- PER AGGIUNGERE UN NUOVO CANALE: duplica una riga sopra e cambia link e nome -->
+    </div>
+
+    <div class="collab-invite">
+        <h2>🤝 Vuoi creare il torneo insieme a noi?</h2>
+        <p style="font-size: 0.95rem; line-height: 1.5;">
+            Visto il traguardo del tuo canale, ti invitiamo non solo a gareggiare, ma a <strong>entrare nella collaborazione come co-organizzatore</strong>, gestendo il torneo e i sondaggi insieme a noi allo stesso livello!
+        </p>
+
+        <div class="choice-buttons">
+            <button class="btn-choice btn-yes" onclick="selectOption('collab')">
+                ✨ Sì, voglio entrare nella collab e partecipare!
+            </button>
+            <button class="btn-choice btn-no" onclick="selectOption('only_play')">
+                📜 No, preferisco solo partecipare al torneo
+            </button>
+        </div>
+    </div>
+
+    <div class="envelope" id="envelope-box">
+        <div class="wax-seal">H</div>
+        <h3 id="letter-title" style="font-family: 'Cinzel', serif;">La tua lettera è pronta</h3>
+        <p style="font-size: 0.9rem; margin-top: 8px;">Copia il messaggio qui sotto, clicca il tasto per aprire NGL e <strong>incolla il link del tuo canale</strong>:</p>
+        
+        <div class="copy-box" id="text-to-copy"></div>
+
+        <button class="btn-magic" onclick="copyAndGo()">📋 Copia testo e vai su NGL</button>
+        <div class="status-msg" id="status"></div>
+    </div>
+</div>
+
+<script>
+    // INSERISCI QUI IL TUO LINK NGL VERO TRA LE VIRGOLETTE
+    const NGL_LINK = "https://helopal.club/an/it/lagazzettadelprofeta";
+
+    function selectOption(type) {
+        const box = document.getElementById('envelope-box');
+        const copyBox = document.getElementById('text-to-copy');
+        const title = document.getElementById('letter-title');
+        document.getElementById('status').innerText = "";
+
+        if (type === 'collab') {
+            title.innerText = "✨ Richiesta Co-Organizzazione + Iscrizione";
+            copyBox.innerText = 'Ciao! Vorrei unirmi alla collaborazione per organizzare insieme a voi il Torneo Natalizio di Harry Potter e partecipare con il mio canale. Sono del canale: "incolla qui il link del tuo canale"';
+        } else {
+            title.innerText = "📜 Richiesta di Partecipazione";
+            copyBox.innerText = 'Ciao! Vorrei partecipare al Torneo Natalizio di Harry Potter. Sono del canale: "incolla qui il link del tuo canale"';
+        }
+
+        box.classList.add('visible');
+        box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copyAndGo() {
+        const text = document.getElementById('text-to-copy').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            document.getElementById('status').innerText = "✅ Testo copiato! Apertura di NGL in corso...";
+            setTimeout(() => {
+                window.open(NGL_LINK, '_blank');
+            }, 800);
+        }).catch(() => {
+            window.open(NGL_LINK, '_blank');
+        });
+    }
+
+    for (let i = 0; i < 25; i++) {
+        let snow = document.createElement('div');
+        snow.className = 'snowflake';
+        snow.innerHTML = '❄';
+        snow.style.left = Math.random() * 100 + 'vw';
+        snow.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        snow.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        document.body.appendChild(snow);
+    }
+</script>
+</body>
+</html>
